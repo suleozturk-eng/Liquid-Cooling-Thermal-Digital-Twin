@@ -1,7 +1,6 @@
 # Liquid-Cooling-Thermal-Digital-Twin
 Real-Time Thermo-Hydraulic Digital Twin for Direct-to-Chip Liquid Cooling (OpenFOAM 14 + ML)
 
-https://liquid-cooling-digital-twin.streamlit.app/
 [![Live Demo](https://shields.io)](https://liquid-cooling-digital-twin.streamlit.app/)
 
 
