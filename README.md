@@ -1,18 +1,14 @@
-# Liquid-Cooling-Thermal-Digital-Twin
-Real-Time Thermo-Hydraulic Digital Twin for Direct-to-Chip Liquid Cooling (OpenFOAM 14 + ML)
-
-[![Live Demo](https://shields.io)](https://liquid-cooling-digital-twin.streamlit.app/)
-
-
 # 💧 Real-Time Thermo-Hydraulic Digital Twin for Direct-to-Chip Liquid Cooling
 
+[![Live Demo](https://shields.io)](https://streamlit.app)
 [![Python](https://shields.io)](https://python.org)
 [![OpenFOAM](https://shields.io)](https://openfoam.org)
 [![Scikit-Learn](https://shields.io)](https://scikit-learn.org)
-[![Streamlit](https://shields.io)](https://streamlit.io)
 [![License](https://shields.io)](LICENSE)
 
-> **Accelerating 3D Conjugate/Boussinesq CFD simulations from ~44 seconds to 1.12 milliseconds (~39,345x speedup) for real-time AI server thermal safety and pump energy optimization.**
+> **Accelerating 3D Boussinesq CFD simulations from ~44 seconds to 1.12 milliseconds (~39,345x speedup) for real-time AI server thermal safety and pump energy optimization.**
+> 
+> 🔗 **Interactive Live App:** [https://streamlit.app](https://streamlit.app)
 
 ![Performance and Operating Envelope](assets/performance_chart.png)
 
@@ -20,7 +16,7 @@ Real-Time Thermo-Hydraulic Digital Twin for Direct-to-Chip Liquid Cooling (OpenF
 
 ## 📌 Project Overview & Engineering Problem
 Next-generation AI servers and high-density GPU/CPU packages generate extreme heat fluxes that exceed the physical limits of traditional air cooling. While **Direct-to-Chip Liquid Cooling** cold plates offer superior heat dissipation, real-time data center control loops face two coupled challenges:
-1. **Thermal Safety:** Keeping maximum chip surface temperature (\(T_{\text{chip,max}}\)) strictly below the **85 °C** silicon limit (with an **80 °C** operational safety margin).
+1. **Thermal Safety:** Keeping maximum chip surface temperature (\(T_{\text{chip,max}}\)) strictly below the **85 °C** silicon limit (with an **80 °C** operational safety guardrail).
 2. **Hydraulic Efficiency:** Minimizing channel pressure drop (Δ P) to reduce Cooling Distribution Unit (CDU) pump power consumption and data center PUE.
 
 High-fidelity 3D CFD simulations require ~44 seconds per operating point, creating a bottleneck for real-time closed-loop control. This project bridges that gap by developing a **dual-output Machine Learning Surrogate Digital Twin** trained on automated **OpenFOAM 14** 3D simulations.
@@ -61,6 +57,16 @@ Leave-One-Out Cross-Validation (LOOCV) across the 25-point Latin Hypercube Sampl
 
 ---
 
+## 🛠️ Engineering Assumptions, Scope & Phase-2 Roadmap
+
+To ensure transparent engineering interpretation, the current Phase-1 baseline model operates under the following defined boundaries:
+
+* **Baseline Channel Geometry:** Validated on a single-channel benchmark cold plate (100 × 50 × 10 mm) to isolate fundamental thermo-hydraulic surrogate accuracy before scaling to high-density micro-channel / pin-fin arrays.
+* **5 °C Operational Safety Guardrail (80 °C vs. 85 °C):** Because the Phase-1 fluid domain applies a direct heat-flux boundary at the chip interface (excluding solid copper spreading resistance and Thermal Interface Material [TIM] contact resistance), an **80 °C** control threshold is enforced to guarantee real-world hardware safety.
+* **Phase-2 Roadmap:** Upcoming extensions include multi-region Conjugate Heat Transfer (`chtMultiRegionFoam`), turbulent micro-channel topologies, and transient GPU power-spike modeling via Physics-Informed Neural Networks (PINNs).
+
+---
+
 ## 🚀 Quickstart (Run Locally)
 
 1. **Clone the repository:**
@@ -85,7 +91,7 @@ Leave-One-Out Cross-Validation (LOOCV) across the 25-point Latin Hypercube Sampl
 
 ```text
 Liquid-Cooling-Thermal-Digital-Twin/
-├── README.md                  # Project overview, architecture, and validation metrics
+├── README.md                  # Project overview, architecture, and engineering scope
 ├── LICENSE                    # MIT License with Academic Pre-Publication Notice
 ├── app.py                     # Interactive Streamlit Real-Time Digital Twin dashboard
 ├── requirements.txt           # Python dependencies
@@ -99,4 +105,3 @@ Liquid-Cooling-Thermal-Digital-Twin/
 > **Note:** This repository provides the interactive surrogate interface and architectural overview for portfolio and demonstration purposes. The raw 3D CFD parametric dataset, automated OpenFOAM 14 boundary-condition scripts, and full mathematical formulation are currently under preparation for peer-reviewed publication and are withheld until formal publication.
 
 For licensing details, please refer to the [LICENSE](LICENSE) file.
-
