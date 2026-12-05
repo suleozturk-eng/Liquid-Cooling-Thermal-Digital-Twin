@@ -1,2 +1,98 @@
 # Liquid-Cooling-Thermal-Digital-Twin
 Real-Time Thermo-Hydraulic Digital Twin for Direct-to-Chip Liquid Cooling (OpenFOAM 14 + ML)
+# 💧 Real-Time Thermo-Hydraulic Digital Twin for Direct-to-Chip Liquid Cooling
+
+[![Python](https://shields.io)](https://python.org)
+[![OpenFOAM](https://shields.io)](https://openfoam.org)
+[![Scikit-Learn](https://shields.io)](https://scikit-learn.org)
+[![Streamlit](https://shields.io)](https://streamlit.io)
+[![License](https://shields.io)](LICENSE)
+
+> **Accelerating 3D Conjugate/Boussinesq CFD simulations from ~44 seconds to 1.12 milliseconds (~39,345x speedup) for real-time AI server thermal safety and pump energy optimization.**
+
+![Performance and Operating Envelope](assets/performance_chart.png)
+
+---
+
+## 📌 Project Overview & Engineering Problem
+Next-generation AI servers and high-density GPU/CPU packages generate extreme heat fluxes that exceed the physical limits of traditional air cooling. While **Direct-to-Chip Liquid Cooling** cold plates offer superior heat dissipation, real-time data center control loops face two coupled challenges:
+1. **Thermal Safety:** Keeping maximum chip surface temperature (\(T_{\text{chip,max}}\)) strictly below the **85 °C** silicon limit (with an **80 °C** operational safety margin).
+2. **Hydraulic Efficiency:** Minimizing channel pressure drop (Δ P) to reduce Cooling Distribution Unit (CDU) pump power consumption and data center PUE.
+
+High-fidelity 3D CFD simulations require ~44 seconds per operating point, creating a bottleneck for real-time closed-loop control. This project bridges that gap by developing a **dual-output Machine Learning Surrogate Digital Twin** trained on automated **OpenFOAM 14** 3D simulations.
+
+---
+
+## ⚙️ System Architecture & Workflow
+
+```text
+┌───────────────────────────┐      ┌──────────────────────────┐      ┌──────────────────────────┐
+│   3D CFD Physics Engine   │      │  Parametric DOE & ML     │      │  Real-Time Digital Twin  │
+│  • OpenFOAM 14 (fluid)    │ ───▶ │  • Latin Hypercube (25)  │ ───▶ │  • 1.12 ms Inference     │
+│  • 25k Orthogonal Mesh    │      │  • StandardScaler + LOOCV│      │  • 80°C Safety Guardrail │
+│  • Steady Boussinesq Flow │      │  • Ridge & SVR (RBF)     │      │  • Interactive UI        │
+└───────────────────────────┘      └──────────────────────────┘      └──────────────────────────┘
+```
+
+### CFD Physical Setup Summary
+* **Domain:** 100 mm × 50 mm × 10 mm cold plate channel (50 × 25 × 20 = 25,000 hexahedral cells, 100% orthogonal).
+* **Coolant:** Water at 25 °C (298.15 K, ρ₀ = 997 kg/m³, \(c_p = 4182\text{ J/kg}\cdot\text{K}\), μ = 8.9× 10⁻⁴ Pa⋅s, Pr = 6.13).
+* **Solver:** `foamRun -solver fluid` (steady-state Boussinesq formulation, 4-core MPI parallel execution).
+
+---
+
+## 📊 Validation Results (LOOCV)
+
+Leave-One-Out Cross-Validation (LOOCV) across the 25-point Latin Hypercube Sampling (LHS) design space:
+
+| Model / Algorithm | \(T_{\text{chip,max}}\) MAE | \(T_{\text{chip,max}}\) R² | Δ P MAE | Δ P R² | Engineering Assessment |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Ridge Regression** | **± 3.54 °C** | **97.41%** | ± 6.00 Pa | **97.93%** | Captures dominant linear energy balance & laminar pressure gradient |
+| **SVR (RBF Kernel)** | ± 4.05 °C | 96.26% | **± 4.59 Pa** | 97.08% | Lowest absolute hydraulic pressure drop error |
+| **Gaussian Process (GPR)** | ± 31.57 °C | -8.54% | ± 44.31 Pa | -8.57% | Kernel length-scale overfitting in sparse 25-sample space |
+
+### Computational Speedup
+* **OpenFOAM 14 3D CFD:** `~44,000 ms` (44 s per scenario)
+* **Digital Twin Surrogate:** `1.12 ms` per inference (**~39,345x speedup**)
+
+---
+
+## 🚀 Quickstart (Run Locally)
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd Liquid-Cooling-Thermal-Digital-Twin
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Launch the Streamlit Digital Twin:**
+   ```bash
+   streamlit run app.py
+   ```
+
+---
+
+## 📁 Repository Structure
+
+```text
+Liquid-Cooling-Thermal-Digital-Twin/
+├── README.md                  # Project overview, architecture, and validation metrics
+├── LICENSE                    # MIT License with Academic Pre-Publication Notice
+├── app.py                     # Interactive Streamlit Real-Time Digital Twin dashboard
+├── requirements.txt           # Python dependencies
+└── assets/
+    └── performance_chart.png  # Validation and thermal-hydraulic safety envelope plot
+```
+
+---
+
+## 📜 Publication & Intellectual Property Notice
+> **Note:** This repository provides the interactive surrogate interface and architectural overview for portfolio and demonstration purposes. The raw 3D CFD parametric dataset, automated OpenFOAM 14 boundary-condition scripts, and full mathematical formulation are currently under preparation for peer-reviewed publication and are withheld until formal publication.
+
+For licensing details, please refer to the [LICENSE](LICENSE) file.
+
