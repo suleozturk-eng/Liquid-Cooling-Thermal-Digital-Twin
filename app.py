@@ -19,7 +19,7 @@ st.set_page_config(
 # Header
 st.title("💧 Real-Time Thermo-Hydraulic Digital Twin")
 st.markdown(
-    "**Direct-to-Chip Liquid Cooling Cold Plate** | Surrogate Model trained on **OpenFOAM 14** 3D Conjugate Heat Transfer (CHT) CFD Simulations"
+    "**Direct-to-Chip Liquid Cooling Cold Plate** | Surrogate Model trained on **OpenFOAM 14** 3D Boussinesq CFD Simulations"
 )
 st.divider()
 
@@ -41,7 +41,7 @@ def load_surrogate_model():
     # High velocity + low heat load -> ~35-45°C
     t_max = 25.0 + (q_samples / (1.8 + 14.5 * u_samples)) + (0.045 * q_samples)
     
-    # Hydraulic pressure drop (laminar-to-transition Darcy-Weisbach + CHT coupling)
+    # Hydraulic pressure drop (laminar-to-transition Darcy-Weisbach + buoyancy coupling)
     delta_p = (260.0 * u_samples) + (85.0 * (u_samples ** 2)) - (0.012 * q_samples) + 6.5
     y_cal = np.column_stack([t_max, delta_p])
     
@@ -79,7 +79,7 @@ st.sidebar.info(
     "• **Critical Silicon Limit:** 85.0 °C\n"
     "• **Coolant Inlet Temp:** 25.0 °C (Water)\n"
     "• **Channel Geometry:** 100 × 50 × 10 mm\n"
-    "• **CFD Solver:** `chtMultiRegionSimpleFoam`"
+    "• **CFD Solver:** `foamRun -solver fluid`"
 )
 st.sidebar.caption(f"Engine: {model_status}")
 
@@ -216,7 +216,7 @@ fig.update_layout(
 st.plotly_chart(fig, use_container_width=True)
 
 # Footer Benchmark Comparison
-with st.expander("📊 Benchmark: 3D OpenFOAM 14 CHT CFD vs. Machine Learning Surrogate"):
+with st.expander("📊 Benchmark: 3D OpenFOAM 14 CFD vs. Machine Learning Surrogate"):
     df_bench = pd.DataFrame(
         {
             "Metric": [
@@ -225,7 +225,7 @@ with st.expander("📊 Benchmark: 3D OpenFOAM 14 CHT CFD vs. Machine Learning Su
                 "Pressure Drop Accuracy (LOOCV)",
                 "Real-Time PLC / CDU Control Ready",
             ],
-            "OpenFOAM 14 (3D CHT CFD)": [
+            "OpenFOAM 14 (3D Boussinesq CFD)": [
                 "~44,000 ms (44 s)",
                 "Ground Truth Reference",
                 "Ground Truth Reference",
