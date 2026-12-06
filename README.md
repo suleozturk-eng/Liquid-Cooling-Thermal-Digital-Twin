@@ -103,7 +103,7 @@ Liquid-Cooling-Thermal-Digital-Twin/
 
 ## 📜 Publication & Intellectual Property Notice
 > **Note:** This repository provides the interactive surrogate interface and architectural overview for portfolio and demonstration purposes. The raw 3D CFD parametric dataset, automated OpenFOAM 14 boundary-condition scripts, and full mathematical formulation are currently under preparation for peer-reviewed publication and are withheld until formal publication.
-> * **AI Transparency Note:** Generative AI tools were utilized strictly for documentation structuring, LaTeX typesetting, and UI code refactoring; all OpenFOAM 14 physics setups, numerical simulations, and validation metrics were independently executed and verified by the author.
+* **AI Assistance Disclosure:** This project and its accompanying preprint were developed through a human–AI collaborative workflow using Google's Large Language Model (LLM) as a drafting and coding assistant for documentation structuring, LaTeX typesetting, UI refactoring, and validation plotting scripts. All OpenFOAM 14 physics configurations, 3D CFD executions, and core thermo-hydraulic findings were independently produced and verified by the author.
 
 
 For licensing details, please refer to the [LICENSE](LICENSE) file.
