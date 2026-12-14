@@ -8,7 +8,7 @@
 
 > **Accelerating 3D Boussinesq CFD simulations from ~44 seconds to 1.12 milliseconds (~39,345x speedup) for real-time AI server thermal safety and pump energy optimization.**
 > 
-> 🔗 **Interactive Live App:** [https://streamlit.app](https://streamlit.app)
+> 🔗 **Interactive Live App:** [https://streamlit.app] (https://liquid-cooling-digital-twin.streamlit.app)
 
 ![Performance and Operating Envelope](assets/performance_chart.png)
 
