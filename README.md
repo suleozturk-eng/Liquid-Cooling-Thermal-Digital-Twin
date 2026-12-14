@@ -11,6 +11,9 @@
 > 🔗 **Interactive Live App:** [https://streamlit.app](https://streamlit.app)
 
 ![Performance and Operating Envelope](assets/performance_chart.png)
+### 🔬 3D OpenFOAM 14 CFD Physics Reference (Ground Truth)
+![3D Thermo-Hydraulic CFD Field](final_makale_cfd_temiz.png)
+*3D velocity streamlines ($U$) and localized thermal boundary layer development ($T$) along the cold plate interface simulated in OpenFOAM 14 (`foamRun -solver fluid`).*
 
 ---
 
