@@ -248,24 +248,25 @@ st.subheader("🔬 3D OpenFOAM 14 CFD Physics Reference (Ground Truth)")
 col_img, col_desc = st.columns([2, 1])
 
 with col_img:
-import os
-
-img_path = os.path.join(os.path.dirname(__file__), "final_makale_cfd_temiz.png")
-if os.path.exists(img_path):
-  st.image(
-      img_path,
-      caption=(
-          "3D Thermo-Hydraulic Field: Velocity Streamlines & Thermal Boundary"
-          " Layer (k-ω SST, Boussinesq)"
-      ),
-      use_container_width=True,
-  )
-else:
-  st.warning(
-      "CFD görseli henüz yüklenmedi: final_makale_cfd_temiz.png dosyasını ana"
-      " dizine ekleyin."
-  )
-
+# YENİ HALİ (Bunu yapıştır):
+    import os
+    img_path = os.path.join(
+        os.path.dirname(__file__), "final_makale_cfd_temiz.png"
+    )
+    if os.path.exists(img_path):
+      st.image(
+          img_path,
+          caption=(
+              "3D Thermo-Hydraulic Field: Velocity Streamlines & Thermal"
+              " Boundary Layer (k-ω SST, Boussinesq)"
+          ),
+          use_container_width=True,
+      )
+    else:
+      st.warning(
+          "CFD görseli henüz yüklenmedi: final_makale_cfd_temiz.png dosyasını"
+          " ana dizine ekleyin."
+      )
 
 with col_desc:
   st.markdown("""
