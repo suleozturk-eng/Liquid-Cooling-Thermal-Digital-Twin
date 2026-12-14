@@ -273,5 +273,5 @@ with col_desc:
     **Physical Insights Captured by Surrogate:**
     * **Hydraulic Profile:** Centerline velocity accelerates up to **0.81 m/s** while viscous boundary layers slow fluid near the walls (**0.33 m/s**).
     * **Thermal Boundary Layer:** Coolant enters at **298.15 K (25 °C)** and develops a localized thermal gradient along the chip interface (**~320 K**).
-    * **Model Grounding:** 48 parametric runs of this 3D solver trained our sub-10 ms Ridge/SVR Digital Twin.
+    * **Model Grounding:** 25 parametric runs of this 3D solver trained our sub-10 ms Ridge/SVR Digital Twin.
     """)
