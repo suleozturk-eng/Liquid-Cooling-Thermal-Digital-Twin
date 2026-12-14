@@ -11,9 +11,6 @@
 > 🔗 **Interactive Live App:** [https://streamlit.app](https://streamlit.app)
 
 ![Performance and Operating Envelope](assets/performance_chart.png)
-### 🔬 3D OpenFOAM 14 CFD Physics Reference (Ground Truth)
-![3D Thermo-Hydraulic CFD Field](final_makale_cfd_temiz.png)
-*3D velocity streamlines ($U$) and localized thermal boundary layer development ($T$) along the cold plate interface simulated in OpenFOAM 14 (`foamRun -solver fluid`).*
 
 ---
 
@@ -39,24 +36,34 @@ High-fidelity 3D CFD simulations require ~44 seconds per operating point, creati
 
 ### CFD Physical Setup Summary
 * **Domain:** 100 mm × 50 mm × 10 mm cold plate channel (50 × 25 × 20 = 25,000 hexahedral cells, 100% orthogonal).
-* **Coolant:** Water at 25 °C (298.15 K, ρ₀ = 997 kg/m³, \(c_p = 4182\text{ J/kg}\cdot\text{K}\), μ = 8.9× 10⁻⁴ Pa⋅s, Pr = 6.13).
+* **Coolant:** Water at 25 °C (298.15 K, ρ₀ = 997 kg/m³, \(c_p = 4182\text{ J/kg}\cdot\text{K}\), μ = 8.9 × 10⁻⁴ Pa⋅s, Pr = 6.13).
 * **Solver:** `foamRun -solver fluid` (steady-state Boussinesq formulation, 4-core MPI parallel execution).
+
+### 🔬 3D OpenFOAM 14 CFD Physics Reference (Ground Truth)
+![3D Thermo-Hydraulic CFD Field](final_makale_cfd_temiz.png)
+
+*3D velocity streamlines (U) and localized thermal boundary layer development (T) along the cold plate interface simulated in OpenFOAM 14 (`foamRun -solver fluid`), serving as ground-truth training physics for the surrogate model.*
 
 ---
 
-## 📊 Validation Results (LOOCV)
+## 📊 Validation Results (LOOCV) & Benchmark
 
 Leave-One-Out Cross-Validation (LOOCV) across the 25-point Latin Hypercube Sampling (LHS) design space:
 
 | Model / Algorithm | \(T_{\text{chip,max}}\) MAE | \(T_{\text{chip,max}}\) R² | Δ P MAE | Δ P R² | Engineering Assessment |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Ridge Regression** | **± 3.54 °C** | **97.41%** | ± 6.00 Pa | **97.93%** | Captures dominant linear energy balance & laminar pressure gradient |
+| **Ridge Regression** | **± 3.54 °C** | **97.41%** | ± 6.00 Pa | **97.93%** | Captures dominant linear energy balance & pressure gradient |
 | **SVR (RBF Kernel)** | ± 4.05 °C | 96.26% | **± 4.59 Pa** | 97.08% | Lowest absolute hydraulic pressure drop error |
 | **Gaussian Process (GPR)** | ± 31.57 °C | -8.54% | ± 44.31 Pa | -8.57% | Kernel length-scale overfitting in sparse 25-sample space |
 
-### Computational Speedup
-* **OpenFOAM 14 3D CFD:** `~44,000 ms` (44 s per scenario)
-* **Digital Twin Surrogate:** `1.12 ms` per inference (**~39,345x speedup**)
+### Classical 3D CFD vs. Real-Time Digital Twin Benchmark
+
+| Evaluation Metric | Classical 3D CFD (OpenFOAM 14) | Thermo-Hydraulic Digital Twin (Ridge / SVR) | Engineering Gain / Trade-Off |
+| :--- | :--- | :--- | :--- |
+| **Execution Latency** | ~44,000 ms (44 s / scenario) | **1.12 ms** / inference | **~39,345x speedup** (Real-time inference) |
+| **Spatial Resolution** | Full 3D flow & thermal fields (25k cells) | Key control scalars (\(T_{\text{chip,max}}\), Δ P) | Filters out heavy 3D data for pure control outputs |
+| **Hardware Requirement** | Multi-core CPU Workstation / HPC | Edge CPU, Industrial PLC, or MCU (<10 MB RAM) | Deployable on low-cost edge hardware without GPUs |
+| **Real-Time PLC / CDU Ready** | ❌ No (Offline design only) | ✅ **Yes (Sub-10 ms closed-loop)** | Active thermal throttling prevention |
 
 ---
 
@@ -74,7 +81,7 @@ To ensure transparent engineering interpretation, the current Phase-1 baseline m
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com<your-username>/Liquid-Cooling-Thermal-Digital-Twin.git
    cd Liquid-Cooling-Thermal-Digital-Twin
    ```
 
@@ -94,12 +101,13 @@ To ensure transparent engineering interpretation, the current Phase-1 baseline m
 
 ```text
 Liquid-Cooling-Thermal-Digital-Twin/
-├── README.md                  # Project overview, architecture, and engineering scope
-├── LICENSE                    # MIT License with Academic Pre-Publication Notice
-├── app.py                     # Interactive Streamlit Real-Time Digital Twin dashboard
-├── requirements.txt           # Python dependencies
+├── README.md                    # Project overview, architecture, and engineering scope
+├── LICENSE                      # MIT License with Academic Pre-Publication Notice
+├── app.py                       # Interactive Streamlit Real-Time Digital Twin dashboard
+├── final_makale_cfd_temiz.png   # 3D OpenFOAM velocity streamlines & thermal boundary layer
+├── requirements.txt             # Python dependencies
 └── assets/
-    └── performance_chart.png  # Validation and thermal-hydraulic safety envelope plot
+    └── performance_chart.png    # Validation and thermal-hydraulic safety envelope plot
 ```
 
 ---
@@ -107,6 +115,5 @@ Liquid-Cooling-Thermal-Digital-Twin/
 ## 📜 Publication & Intellectual Property Notice
 > **Note:** This repository provides the interactive surrogate interface and architectural overview for portfolio and demonstration purposes. The raw 3D CFD parametric dataset, automated OpenFOAM 14 boundary-condition scripts, and full mathematical formulation are currently under preparation for peer-reviewed publication and are withheld until formal publication.
 * **AI Assistance Disclosure:** This project and its accompanying preprint were developed through a human–AI collaborative workflow using Google's Large Language Model (LLM) as a drafting and coding assistant for documentation structuring, LaTeX typesetting, UI refactoring, and validation plotting scripts. All OpenFOAM 14 physics configurations, 3D CFD executions, and core thermo-hydraulic findings were independently produced and verified by the author.
-
 
 For licensing details, please refer to the [LICENSE](LICENSE) file.
