@@ -240,3 +240,27 @@ with st.expander("📊 Benchmark: 3D OpenFOAM 14 CFD vs. Machine Learning Surrog
         }
     )
     st.table(df_bench)
+import streamlit as st
+
+st.divider()
+st.subheader("🔬 3D OpenFOAM 14 CFD Physics Reference (Ground Truth)")
+
+col_img, col_desc = st.columns([2, 1])
+
+with col_img:
+  st.image(
+      "final_makale_cfd_temiz.png",
+      caption=(
+          "3D Thermo-Hydraulic Field: Velocity Streamlines & Thermal Boundary"
+          " Layer (k-ω SST, Boussinesq)"
+      ),
+      use_container_width=True,
+  )
+
+with col_desc:
+  st.markdown("""
+    **Physical Insights Captured by Surrogate:**
+    * **Hydraulic Profile:** Centerline velocity accelerates up to **0.81 m/s** while viscous boundary layers slow fluid near the walls (**0.33 m/s**).
+    * **Thermal Boundary Layer:** Coolant enters at **298.15 K (25 °C)** and develops a localized thermal gradient along the chip interface (**~320 K**).
+    * **Model Grounding:** 48 parametric runs of this 3D solver trained our sub-10 ms Ridge/SVR Digital Twin.
+    """)
